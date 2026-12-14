@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MIT · Copyright (c) 2026 CleverEAde Tangarife Zäch -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass · button</title>
+<style>
+  html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  /* The real button sits on top of the glass. It stays clickable, focusable and readable without WebGL. */
+  .glass-button { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 240px; height: 72px; border: 0; border-radius: 36px;
+    background: transparent; color: #fff; font: 600 19px/1 inherit; cursor: pointer; text-shadow: 0 1px 4px rgba(0, 0, 0, .35); }
+  .glass-button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .no-webgl .glass-button { background: rgba(255, 255, 255, .18); backdrop-filter: blur(12px); }
+</style>
+</head>
+<body>
+<canvas id="glass"></canvas>
+<button class="glass-button" id="btn">Continue</button>
+<!-- Copy src/liquid-glass.js next to this file, or keep the path into the repo. -->
+<script src="../src/liquid-glass.js"></script>
+<script>
+  // Background: anything you can draw into a canvas or pass as an image.
+  function background(w, h, dpr) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#1b2a4a'); g.addColorStop(1, '#4a1f3d'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.fillStyle = 'rgba(255,255,255,.85)'; x.font = '800 ' + 64 * dpr + 'px system-ui, sans-serif';
+    for (var y = 90 * dpr, i = 0; y < h + 60 * dpr; y += 76 * dpr, i++) x.fillText(['Light bends', 'and reflects', 'at the edge'][i % 3], 40 * dpr, y);
+    return c;
+  }
+  var btn = document.getElementById('btn');
+  var glass = LiquidGlass.mount(document.getElementById('glass'), {
+    background: background,
+    // The glass follows the button: its size and position come from the DOM.
+    shapes: function () { var r = btn.getBoundingClientRect(); return [{ x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, shape: 'pill' }]; },
+    params: { bezel: 18, thickness: 14, gap: 12, rim: 0.45, specular: 0.5, shadow: 0.3 }
+  });
+  if (!glass) document.documentElement.className = 'no-webgl';
+  btn.addEventListener('click', function () { btn.textContent = btn.textContent === 'Continue' ? 'Thanks' : 'Continue'; });
+</script>
+</body>
+</html>

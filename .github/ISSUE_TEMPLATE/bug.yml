@@ -1,0 +1,42 @@
+name: Bug report
+description: Something renders wrong, throws an error or does not work as described.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. A screenshot and your browser version help most.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open an example or your page
+        2. Choose preset "..."
+        3. Set "..." to ...
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system
+      placeholder: Chrome 131 on Windows 11, Safari 18 on iPhone
+    validations:
+      required: true
+  - type: textarea
+    id: state
+    attributes:
+      label: Exported JSON (optional)
+      description: Export → JSON only, then paste it here. It lets us load your exact state.
+      render: json
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors (optional)
+      render: text

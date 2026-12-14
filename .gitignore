@@ -1,0 +1,8 @@
+node_modules/
+packages/*/dist/
+packages/liquid-glass/LICENSE
+*.tgz
+.DS_Store
+Thumbs.db
+*.log
+.claude/

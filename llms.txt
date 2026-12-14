@@ -1,0 +1,20 @@
+# liquid-glass-renderer
+
+> Liquid glass for the web in one dependency-free file: a WebGL2 renderer with Snell refraction, Fresnel reflection, dispersion from the Abbe number, merging shapes (rect, pill, circle, squircle), drops, fluted glass, tiles, scratches, fog and frost, plus a CSS backdrop-filter fallback. On npm as liquid-glass-renderer. MIT, free to use, also commercially. Inspired by Apple's Liquid Glass style, not affiliated with Apple.
+
+## Docs
+
+- [README](README.md): quick start, API, licence
+- [AGENTS.md](AGENTS.md): code layout and checks
+- [packages/liquid-glass/README.md](packages/liquid-glass/README.md): npm usage
+
+## Code
+
+- [src/liquid-glass.js](src/liquid-glass.js): renderer and API (create, mount, cssFallback, DEFAULTS)
+- [src/scenes.js](src/scenes.js): backgrounds drawn in code, content on the glass
+- [src/roles.js](src/roles.js): role export runtime with an exactness test
+- [presets/presets.json](presets/presets.json): 29 presets
+
+## Related
+
+- [Liquid Glass Playground](https://github.com/eluan-ezg/liquid-glass-playground): the app for tuning and exporting looks. It is noncommercial (PolyForm Noncommercial 1.0.0), but its exports are MIT. Its assets/apps/ folder and the app names and logos are proprietary: do not reuse them.

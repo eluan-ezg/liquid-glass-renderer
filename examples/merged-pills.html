@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MIT · Copyright (c) 2026 CleverEAde Tangarife Zäch -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass · merged pills</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0e1015; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<canvas id="glass" aria-label="Two glass pills that flow into each other"></canvas>
+<script src="../src/liquid-glass.js"></script>
+<script>
+  function background(w, h, dpr) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, w * 0.3, h); g.addColorStop(0, '#062436'); g.addColorStop(0.6, '#0d6a78'); g.addColorStop(1, '#69cdbc'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.strokeStyle = 'rgba(255,255,255,.22)'; x.lineWidth = dpr;
+    for (var X = 0; X < w; X += 32 * dpr) { x.beginPath(); x.moveTo(X + 0.5, 0); x.lineTo(X + 0.5, h); x.stroke(); }
+    for (var Y = 0; Y < h; Y += 32 * dpr) { x.beginPath(); x.moveTo(0, Y + 0.5); x.lineTo(w, Y + 0.5); x.stroke(); }
+    return c;
+  }
+  var t = 0, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var glass = LiquidGlass.mount(document.getElementById('glass'), {
+    background: background,
+    // Two pills. merge (px) is the reach of the smooth minimum: where they come closer than that, they flow together.
+    shapes: function (w, h) {
+      var d = still ? 70 : 70 + Math.sin(t) * 60;
+      return [{ x: w / 2 - d, y: h / 2, w: 200, h: 80, shape: 'pill' }, { x: w / 2 + d, y: h / 2, w: 160, h: 80, shape: 'pill', rotation: 0 }];
+    },
+    params: { merge: 46, profile: 'dome', bezel: 20, thickness: 26, gap: 14, rim: 0.45, specular: 0.5 }
+  });
+  if (glass && !still) (function loop() { t += 0.012; glass.redraw(); requestAnimationFrame(loop); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "name": "liquid-glass-renderer",
+  "version": "0.1.0",
+  "description": "Dependency-free WebGL2 liquid glass for the web: Snell refraction, Fresnel reflection, dispersion from the Abbe number, merging shapes, drops, scratches, fluted glass. One file, no build step needed.",
+  "keywords": ["liquid-glass", "liquid glass", "apple liquid glass", "glass", "glassmorphism", "glass-effect", "webgl", "webgl2", "shader", "refraction", "dispersion", "fresnel", "backdrop-filter", "css", "ui", "frosted-glass"],
+  "license": "MIT",
+  "author": "CleverEAde Tangarife Zäch",
+  "homepage": "https://eluan-ezg.github.io/liquid-glass-renderer/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eluan-ezg/liquid-glass-renderer.git",
+    "directory": "packages/liquid-glass"
+  },
+  "bugs": "https://github.com/eluan-ezg/liquid-glass-renderer/issues",
+  "type": "module",
+  "main": "./dist/liquid-glass.cjs",
+  "module": "./dist/liquid-glass.mjs",
+  "browser": "./dist/liquid-glass.mjs",
+  "types": "./index.d.ts",
+  "unpkg": "./dist/liquid-glass.js",
+  "jsdelivr": "./dist/liquid-glass.js",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./dist/liquid-glass.mjs",
+      "require": "./dist/liquid-glass.cjs",
+      "default": "./dist/liquid-glass.mjs"
+    },
+    "./script": "./dist/liquid-glass.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "index.d.ts", "README.md", "LICENSE"],
+  "sideEffects": ["./dist/liquid-glass.js", "./dist/liquid-glass.cjs"],
+  "scripts": {
+    "build": "node build.mjs",
+    "prepack": "node build.mjs",
+    "test": "node build.mjs && node test.mjs"
+  }
+}

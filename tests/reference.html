@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MIT · Copyright (c) 2026 CleverEAde Tangarife Zäch -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Liquid Glass · reference test</title>
+<style>
+  body{margin:24px;background:#0e1015;color:#e8e9ee;font:14px/1.5 system-ui,sans-serif}
+  .case{display:inline-block;margin:0 16px 16px 0;vertical-align:top}
+  canvas{display:block;border-radius:8px;image-rendering:pixelated}
+  .ok{color:#7be0a4}.fail{color:#ff8a80}
+  pre{white-space:pre-wrap;font-size:12px;color:#aab}
+</style>
+</head>
+<body>
+<h1>Reference test</h1>
+<p>A fixed background (whole-pixel rectangles), fixed shapes and values, device pixel ratio 1. Each image is cut into 16 × 10 blocks of 20 × 20 pixels and compared with the stored block means. Passes when no block differs by more than 6 and the average difference stays at or below 1.5 (0 to 255 per channel). Open with <code>?generate</code> to print new expected values after an intended change of the shader.</p>
+<div id="out"></div>
+<pre id="log"></pre>
+<script src="../src/liquid-glass.js"></script>
+<script src="reference-expected.js"></script>
+<script>
+(function () {
+  'use strict';
+  var W = 320, H = 200, BS = 20, TOL_BLOCK = 6, TOL_MEAN = 1.5;
+  var CASES = [
+    { id: 'clear', shapes: [{ x: 160, y: 100, w: 240, h: 120, shape: 'rect', radius: 28, rotation: 0 }], params: {} },
+    { id: 'prism', shapes: [{ x: 160, y: 100, w: 240, h: 90, shape: 'pill', radius: 45, rotation: -12 }], params: { dispersion: 20, prismOrigin: 'entry', prismRun: 60, samples: 8, gap: 16 } },
+    { id: 'merge', shapes: [{ x: 120, y: 100, w: 110, h: 110, shape: 'circle', radius: 55, rotation: 0 }, { x: 205, y: 92, w: 80, h: 80, shape: 'circle', radius: 40, rotation: 0 }], params: { merge: 40, profile: 'dome', thickness: 26 } },
+    { id: 'effects', shapes: [{ x: 160, y: 100, w: 240, h: 120, shape: 'rect', radius: 24, rotation: 0 }], params: { flutes: 0.8, flutePeriod: 10, frost: 2, shadow: 0.2 } }
+  ];
+  // Coloured cards 36 x 20 with dark joints, only whole-pixel rectangles: the same on every browser.
+  function background() {
+    var c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+    x.fillStyle = '#1a1c22'; x.fillRect(0, 0, W, H);
+    var cols = ['#ff8a65', '#ffd54f', '#81c784', '#64b5f6', '#ba68c8', '#4dd0e1', '#f06292', '#e0e0e0'];
+    for (var r = 0; r < 9; r++) for (var k = -1; k < 9; k++) { x.fillStyle = cols[(k + r * 3 + 16) % cols.length]; x.fillRect(k * 40 + (r % 2 ? 20 : 0) + 2, r * 24 + 2, 36, 20); }
+    return c;
+  }
+  function blocks(gl) {
+    var px = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    var out = [];
+    for (var by = 0; by < H / BS; by++) for (var bx = 0; bx < W / BS; bx++) {
+      var s = [0, 0, 0];
+      for (var y = 0; y < BS; y++) for (var xx = 0; xx < BS; xx++) {
+        var row = H - 1 - (by * BS + y), i = (row * W + bx * BS + xx) * 4; s[0] += px[i]; s[1] += px[i + 1]; s[2] += px[i + 2];
+      }
+      out.push(Math.round(s[0] / 4), Math.round(s[1] / 4), Math.round(s[2] / 4));   // block mean times 100, stored as integer
+    }
+    return out;
+  }
+  var generate = /[?&]generate\b/.test(location.search), expected = window.LG_REFERENCE || {}, results = {}, gen = {}, allOk = true;
+  var bg = background();
+  CASES.forEach(function (cs) {
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var r = LiquidGlass.create(cv);
+    var box = document.createElement('div'); box.className = 'case'; box.appendChild(cv);
+    var note = document.createElement('div'); box.appendChild(note); document.getElementById('out').appendChild(box);
+    if (!r) { note.innerHTML = '<span class="fail">' + cs.id + ': no WebGL2</span>'; results[cs.id] = { ok: false, error: 'no WebGL2' }; allOk = false; return; }
+    r.setBackground(bg); r.render(cs.shapes, cs.params, 1);
+    var b = blocks(r.gl); gen[cs.id] = b;
+    var e = expected[cs.id];
+    if (!e) { note.innerHTML = '<span class="fail">' + cs.id + ': no expected values</span>'; results[cs.id] = { ok: false, error: 'missing' }; allOk = false; return; }
+    var max = 0, sum = 0;
+    for (var i = 0; i < b.length; i++) { var d = Math.abs(b[i] - e[i]) / 100; max = Math.max(max, d); sum += d; }
+    var mean = sum / b.length, ok = max <= TOL_BLOCK && mean <= TOL_MEAN;
+    allOk = allOk && ok; results[cs.id] = { ok: ok, maxBlock: +max.toFixed(2), mean: +mean.toFixed(3) };
+    note.innerHTML = '<span class="' + (ok ? 'ok' : 'fail') + '">' + cs.id + ': ' + (ok ? 'pass' : 'FAIL') + '</span> · largest block ' + max.toFixed(2) + ' · mean ' + mean.toFixed(3);
+  });
+  if (generate) document.getElementById('log').textContent = 'window.LG_REFERENCE = ' + JSON.stringify(gen) + ';';
+  window.REFERENCE_RESULT = { ok: allOk, cases: results, generated: gen };
+  document.title = (allOk ? 'PASS' : 'FAIL') + ' · Liquid Glass reference test';
+})();
+</script>
+</body>
+</html>

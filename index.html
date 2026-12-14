@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MIT · Copyright (c) 2026 CleverEAde Tangarife Zäch -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>liquid-glass-renderer · Liquid glass for the web in WebGL2</title>
+<meta name="description" content="Liquid glass for the web in one dependency-free file: WebGL2 refraction, dispersion and Fresnel reflection, merging shapes and a CSS fallback. MIT, on npm as liquid-glass-renderer.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="liquid-glass-renderer">
+<meta property="og:description" content="Liquid glass for the web in one dependency-free file. WebGL2, MIT.">
+<meta property="og:image" content="https://eluan-ezg.github.io/liquid-glass-renderer/docs/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  html, body { margin: 0; height: 100%; background: #0c0e13; color: #fff; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden }
+  #glass { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab }
+  #glass:active { cursor: grabbing }
+  .ui { position: fixed; left: 0; right: 0; bottom: 24px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 0 16px; pointer-events: none }
+  .ui a { pointer-events: auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 650;
+    background: rgba(20, 22, 30, .55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); transition: background .15s }
+  .ui a:hover { background: rgba(40, 44, 60, .7) }
+  .ui a:focus-visible { outline: 2px solid #a9c1ff; outline-offset: 3px }
+  .ui a.main { background: #fff; color: #0c0e13 }
+  .hint { position: fixed; top: 20px; left: 0; right: 0; text-align: center; color: rgba(255,255,255,.7); font-size: 14px; pointer-events: none }
+  .nogl { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; text-align: center }
+</style>
+</head>
+<body>
+<canvas id="glass" aria-label="Glass demo. Drag the glass."></canvas>
+<p class="hint"><b>liquid-glass-renderer</b> · real refraction in WebGL2 · drag the glass</p>
+<div class="nogl" id="nogl">This browser has no WebGL2.</div>
+<nav class="ui" aria-label="Links">
+  <a class="main" href="https://eluan-ezg.github.io/liquid-glass-playground/">Open the playground</a>
+  <a href="https://github.com/eluan-ezg/liquid-glass-renderer">GitHub</a>
+  <a href="https://github.com/eluan-ezg/liquid-glass-renderer/tree/main/packages/liquid-glass">npm package</a>
+  <a href="examples/button.html">Examples</a>
+</nav>
+<script src="src/liquid-glass.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/presets.js"></script>
+<script>
+  var canvas = document.getElementById('glass'), pos = { x: 0.5, y: 0.45 }, drag = null;
+  var params = Object.assign({}, LG_PRESETS.presets.filter(function (p) { return p.id === 'prism'; })[0].v, { dispersion: 14, bezel: 30, thickness: 24, gap: 16 });
+  var glass = LiquidGlass.mount(canvas, {
+    params: params,
+    background: function (w, h, dpr) { return LGScenes.picture(w, h, dpr, 'band'); },
+    shapes: function (w, h) { var s = Math.min(1, w / 760); return [{ x: pos.x * w, y: pos.y * h, w: 460 * s, h: 170 * s, shape: 'pill' }]; }
+  });
+  if (!glass) document.getElementById('nogl').style.display = 'flex';
+  canvas.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, px: pos.x, py: pos.y }; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!drag || !glass) return;
+    pos.x = Math.min(0.95, Math.max(0.05, drag.px + (e.clientX - drag.x) / innerWidth)); pos.y = Math.min(0.9, Math.max(0.1, drag.py + (e.clientY - drag.y) / innerHeight));
+    glass.redraw();
+  });
+  canvas.addEventListener('pointerup', function () { drag = null; });
+</script>
+</body>
+</html>

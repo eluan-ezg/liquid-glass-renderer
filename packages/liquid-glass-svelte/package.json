@@ -1,0 +1,9 @@
+{
+  "name": "liquid-glass-svelte",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Svelte action for liquid-glass-renderer (work in progress, contributions welcome).",
+  "license": "MIT",
+  "peerDependencies": { "svelte": ">=4" },
+  "dependencies": { "liquid-glass-renderer": "^0.1.0" }
+}

@@ -1,0 +1,42 @@
+name: Preset idea
+description: Suggest a new look for the preset rows, or send one you already tuned.
+labels: ["preset", "good first issue"]
+body:
+  - type: markdown
+    attributes:
+      value: Presets are the easiest way to contribute. Tune the look in the playground (https://eluan-ezg.github.io/liquid-glass-playground/), paste the exported JSON and say if you want to open the pull request yourself. Presets live in presets/presets.json.
+  - type: input
+    id: name
+    attributes:
+      label: Name of the preset
+      placeholder: Frosted sidebar on a photo
+    validations:
+      required: true
+  - type: dropdown
+    id: family
+    attributes:
+      label: Row
+      options:
+        - Explore (a creative look)
+        - Ready to use (an interface part)
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should it look like, and where would it be used?
+      description: A link to a reference image helps (only images you may share).
+    validations:
+      required: true
+  - type: textarea
+    id: json
+    attributes:
+      label: Exported JSON (optional)
+      description: Export → JSON only.
+      render: json
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Pull request
+      options:
+        - label: I would like to open the pull request myself.

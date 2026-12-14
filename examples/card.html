@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MIT · Copyright (c) 2026 CleverEAde Tangarife Zäch -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Glass · card</title>
+<style>
+  html, body { margin: 0; height: 100%; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .card { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(380px, calc(100vw - 48px)); box-sizing: border-box;
+    padding: 28px 30px; border-radius: 32px; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .35); }
+  .card small { letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+  .card h1 { margin: 6px 0 8px; font-size: 26px; letter-spacing: -.02em; }
+  .card p { margin: 0; line-height: 1.45; opacity: .9; }
+  .no-webgl .card { background: rgba(20, 22, 28, .5); backdrop-filter: blur(16px); }
+</style>
+</head>
+<body>
+<canvas id="glass"></canvas>
+<article class="card" id="card"><small>Today</small><h1>Weekly focus</h1><p>Three calm hours, no meetings. The glass stays clear, only its edge bends the picture behind it.</p></article>
+<script src="../src/liquid-glass.js"></script>
+<script>
+  function background(w, h, dpr) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d');
+    var g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#3b4a7a'); g.addColorStop(0.55, '#e0977a'); g.addColorStop(1, '#2a2840'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    var cols = ['#ffd27a', '#ff7a8a', '#7ad0ff', '#9be3b5'];
+    for (var i = 0; i < 9; i++) { x.fillStyle = cols[i % 4]; x.globalAlpha = 0.75; x.beginPath(); x.arc((0.1 + 0.11 * i) * w, (0.3 + 0.4 * ((i * 37) % 10) / 10) * h, (30 + (i * 17) % 50) * dpr, 0, 7); x.fill(); }
+    x.globalAlpha = 1; return c;
+  }
+  var card = document.getElementById('card');
+  var glass = LiquidGlass.mount(document.getElementById('glass'), {
+    background: background,
+    shapes: function () { var r = card.getBoundingClientRect(); return [{ x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height, shape: 'rect', radius: 32 }]; },
+    params: { frost: 1.5, tintStrength: 0.05, bezel: 20, thickness: 14, gap: 8, rim: 0.45, specular: 0.45, shadow: 0.32, shadowSoft: 30 }
+  });
+  if (!glass) document.documentElement.className = 'no-webgl';
+</script>
+</body>
+</html>
