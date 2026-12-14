@@ -59,7 +59,7 @@ glass.destroy();
 
 - A shape is `{ x, y, w, h, shape, radius, rotation }` in CSS pixels, with `x, y` as the centre. `shape` is `rect`, `pill`, `circle` or `squircle`. You can use up to four shapes. `params.merge` (in px) lets them flow together.
 - `create(canvas)` is the low-level renderer: `setBackground(source)`, `render(shapes, params, dpr)` and `destroy()`.
-- `DEFAULTS` holds every parameter with its default. Ranges are in the [parameter table](https://github.com/eluan-ezg/liquid-glass-playground#parameters).
+- `DEFAULTS` holds every parameter with its default. Ranges are in the [parameter table](https://github.com/eluan-ezg/liquid-glass-renderer/blob/main/docs/parameters.md).
 - The glass only paints. Keep your real buttons and text in the DOM on top of the canvas, so focus, links and screen readers keep working.
 - The renderer cannot read the live DOM behind it; browsers do not allow that. You hand it a picture instead: a canvas you draw, an image or a video frame.
 

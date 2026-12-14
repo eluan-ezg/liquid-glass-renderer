@@ -17,4 +17,4 @@
 
 - [ ] No new libraries, no build step
 - [ ] Every new file starts with an SPDX line
-- [ ] New parameters have a default, a uniform, a control and a README row
+- [ ] New parameters have a default, a uniform, a type in index.d.ts and a row in docs/parameters.md

@@ -31,7 +31,7 @@
 - `LiquidGlass.mount(canvas, { background, shapes, params })` handles sizing, device pixel ratio and resize. It returns `{ update, redraw, refreshBackground, drawNow, destroy }`, or `null` without WebGL2.
 - `LiquidGlass.create(canvas)` is the low-level renderer: `setBackground(source)`, `render(shapes, params, dpr)` and `destroy()`.
 - `LiquidGlass.cssFallback(params, shape)` returns CSS declarations (`backdrop-filter`, rim and shadow) for browsers without WebGL2.
-- `LiquidGlass.DEFAULTS` holds every parameter and its default value.
+- `LiquidGlass.DEFAULTS` holds every parameter and its default value. All keys and ranges: [docs/parameters.md](docs/parameters.md).
 - A shape is `{ x, y, w, h, shape, radius, rotation }` in CSS pixels, with `x, y` as the centre.
 - The background is a picture you hand in: a canvas, an image or a video frame. Browsers do not let a page read its own live DOM.
 - The glass only paints. Real buttons and text stay in the DOM above the canvas, so focus, links and screen readers keep working.
