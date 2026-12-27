@@ -1,5 +1,7 @@
 # liquid-glass-renderer
 
+[English](README.md) · [Español](docs/i18n/README.es.md)
+
 **Liquid glass for the web in one dependency-free file.** Inspired by Apple's Liquid Glass and built with WebGL2, it gives real refraction, dispersion and Fresnel reflection, with a CSS `backdrop-filter` fallback. MIT.
 
 ![Liquid glass rendered in WebGL2: a pill refracting ceiling lights, two drops merging over a sunset, colour fringes, rain drops on glass](docs/hero.gif)
@@ -10,7 +12,7 @@
 - **Tiny:** about 23 kB, zero dependencies, ES module, CommonJS or a plain `<script>`, types included.
 - **29 presets** in `presets/presets.json`, the same ones the [playground](https://eluan-ezg.github.io/liquid-glass-playground/) uses.
 
-**[Live demo](https://eluan-ezg.github.io/liquid-glass-renderer/)** · **[Playground: tune and export a look](https://eluan-ezg.github.io/liquid-glass-playground/)** · [npm](packages/liquid-glass/) · [Good first issues](https://github.com/eluan-ezg/liquid-glass-renderer/labels/good%20first%20issue)
+**[Live demo](https://eluan-ezg.github.io/liquid-glass-renderer/)** · **[Playground: tune and export a look](https://eluan-ezg.github.io/liquid-glass-playground/)** · [npm](packages/liquid-glass/) · [Good first issues](https://github.com/eluan-ezg/liquid-glass-renderer/labels/good%20first%20issue) · [Español](docs/i18n/README.es.md)
 
 ## Quick start
 
