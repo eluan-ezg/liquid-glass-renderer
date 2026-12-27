@@ -1,6 +1,6 @@
 # liquid-glass-renderer
 
-[English](../../README.md) · **Español**
+[English](../../README.md) · **Español** · [日本語](../../README.ja.md)
 
 **Liquid glass para la web en un solo archivo sin dependencias.** Inspirado en Liquid Glass de Apple y hecho con WebGL2, ofrece refracción, dispersión y reflexión de Fresnel reales, con `backdrop-filter` de CSS como alternativa. MIT.
 
@@ -75,4 +75,4 @@
 
 El [playground](https://github.com/eluan-ezg/liquid-glass-playground) que usa este renderizador tiene su propia licencia: PolyForm Noncommercial. Todo lo que exportes desde ella es MIT.
 
-**Hecho por** CleverEAde Tangarife Zäch. "Liquid glass" refiere un estilo visual; este proyecto no está afiliado a Apple.
+**Hecho por** CleverEAde Tangarife Zäch, creador de [Go and Grow](https://goandgrow.app). "Liquid glass" se refiere a un estilo visual; este proyecto no está afiliado a Apple.

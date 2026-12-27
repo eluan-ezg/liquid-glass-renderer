@@ -1,5 +1,7 @@
 # liquid-glass-renderer
 
+[English](README.md) · [Español](docs/i18n/README.es.md) · **日本語**
+
 **依存関係なしの1ファイルで、Webにリキッドグラスを。** AppleのLiquid Glassに着想を得てWebGL2で構築されており、実際の屈折・分散・フレネル反射を描画します。CSSの`backdrop-filter`によるフォールバックも備えています。MITライセンスです。
 
 ![WebGL2で描画されたリキッドグラス: 天井の照明を屈折させるピル型、夕景の上で融合する2つのしずく、色収差、ガラス上の雨粒](docs/hero.gif)
@@ -10,7 +12,7 @@
 - **軽量:** 約23 kB、依存関係ゼロ。ESモジュール、CommonJS、通常の`<script>`のいずれでも使え、型定義も含まれます。
 - **29種類のプリセット**が`presets/presets.json`にあり、[playground](https://eluan-ezg.github.io/liquid-glass-playground/)で使われているものと同じです。
 
-**[ライブデモ](https://eluan-ezg.github.io/liquid-glass-renderer/)** · **[Playground: 見た目を調整して書き出す](https://eluan-ezg.github.io/liquid-glass-playground/)** · [npm](packages/liquid-glass/) · [Good first issues](https://github.com/eluan-ezg/liquid-glass-renderer/labels/good%20first%20issue) · [English](README.md)
+**[ライブデモ](https://eluan-ezg.github.io/liquid-glass-renderer/)** · **[Playground: 見た目を調整して書き出す](https://eluan-ezg.github.io/liquid-glass-playground/)** · [npm](packages/liquid-glass/) · [Good first issues](https://github.com/eluan-ezg/liquid-glass-renderer/labels/good%20first%20issue)
 
 ## クイックスタート
 
