@@ -10,7 +10,19 @@ assert.equal(typeof esm.create, 'function');
 assert.equal(typeof esm.cssFallback, 'function');
 assert.equal(esm.DEFAULTS.ior, 1.517);
 assert.equal(globalThis.LiquidGlass, undefined, 'the ES module must not leave a global behind');
-assert.match(esm.cssFallback(esm.DEFAULTS, { w: 200, h: 60, shape: 'pill' }), /backdrop-filter/);
+const pill = esm.cssFallback(esm.DEFAULTS, { w: 200, h: 60, shape: 'pill' });
+assert.match(pill, /backdrop-filter/);
+assert.match(pill, /border-radius: 999px;/);
+assert.match(pill, /backdrop-filter: blur\(1\.0px\)/);
+
+const rect = esm.cssFallback(
+  { ...esm.DEFAULTS, frost: 6, tint: '#123456' },
+  { w: 200, h: 60, shape: 'rect', radius: 12, rotation: -15 }
+);
+assert.match(rect, /border-radius: 12px;/);
+assert.match(rect, /backdrop-filter: blur\(7\.0px\)/);
+assert.match(rect, /background: rgba\(18, 52, 86, /);
+assert.match(rect, /transform: rotate\(-15deg\);/);
 
 const cjs = require('./dist/liquid-glass.cjs');
 assert.equal(cjs.VERSION, esm.VERSION);
